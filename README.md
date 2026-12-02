@@ -14,6 +14,7 @@ seva carpeta amb el codi font (`.ASM`, NASM) i el seu manual (`.TXT`).
 | [DOSSHELL](DOSSHELL/) | 0.2 | Accessori del GEM 2.0: Shell de DOS des de qualsevol aplicació GEM; per tornar, EXIT |
 | [EINES](EINES/) | 0.11 | Accessori del GEM 2.0: Caràcters (CHARMAP), Shell de DOS, Calculadora (amb jerarquia, parèntesis, x^n, n√x i pi) i Rellotge amb alarma en un sol fitxer (el GEM 2.0 només carrega 3 accessoris) |
 | [CMDTR](CMDTR/) | 0.1 | Diagnòstic: diu on té la part transitòria el COMMAND.COM del MS-DOS 3.20 que l'ha engegat |
+| [CANVIDAT](CANVIDAT/) | 0.2 | Desa i restaura la data i l'hora del sistema mitjançant el fitxer ocult `@`; compatible amb MS-DOS 3.20 |
 | [IOPATCH](IOPATCH/) | 5.0 | Pedaç de l'IO.SYS del MS-DOS 3.20: menú d'arrencada (MS-DOS / DOS Plus...) amb ratolí i compte enrere, i memòria convencional fins a 736 KB, sense FIXLDR; es desfà amb /U. Amb IOCONFIG per configurar el menú |
 | [IOPATCH6](IOPATCH6/) | 1.0 | Pedaç de l'IO.SYS del MS-DOS 6.22: memòria convencional fins a 736 KB; es desfà amb /U |
 | [HIDOS6](HIDOS6/) | 0.5 | Per al MS-DOS 6.22 en un 8086 (sense HMA): amb DOS=HIGH,UMB, el codi del nucli i del BIOS, el COMMAND.COM, FILES/FCBS/BUFFERS/LASTDRIVE/STACKS i (/D) les dades del nucli a la memòria superior; a baix en queden 4,5 KB. Amb /E, els UMB queden enllaçats com la zona de LOADHI. Es desfà amb /U |
