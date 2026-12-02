@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Evita que dues execucions de Compila se solapin.
+concurrency:
+  group: compila-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   compila:
     runs-on: ubuntu-latest
@@ -53,4 +58,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Executables compilats pel workflow Compila"
-          git push
+
+          # Incorpora els canvis que hagin arribat a main mentre compilàvem.
+          # Si hi ha una nova cursa entre el fetch i el push, ho torna a provar.
+          for intent in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            echo "El push ha coincidit amb un altre canvi; ho torno a provar ($intent/3)."
+          done
+          echo "No s'han pogut desar els executables després de 3 intents."
+          exit 1
