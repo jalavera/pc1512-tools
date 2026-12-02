@@ -1,0 +1,22 @@
+CANVIDAT 0.2
+===========
+
+GUARDA.COM desa la data i l'hora del sistema al fitxer ocult @.
+RESTAURA.COM les recupera i elimina @ nomes si la restauracio ha acabat
+correctament.
+
+El fitxer @ conte quatre bytes en format FAT/DOS:
+- 2 bytes de data (any, mes i dia).
+- 2 bytes d'hora (hores, minuts i segons en intervals de 2 segons).
+
+Compatibilitat: MS-DOS 3.20 i compatibles.
+
+Historial
+---------
+
+0.1 - Inicial.
+0.2 - GUARDA crea @ amb l'atribut ocult (+H). Es comprova que s'escriguin
+      i es llegeixin exactament quatre bytes. Els descriptors DOS es
+      tanquen tambe en cas d'error. S'afegeix control d'errors. RESTAURA
+      nomes elimina @ despres d'haver restaurat correctament la data i
+      l'hora.
