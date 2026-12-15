@@ -1,8 +1,9 @@
 # Eines per a l'Amstrad PC1512 i MS-DOS 3.20
 
 Programes per a MS-DOS i GEM escrits des de zero per a l'Amstrad PC1512
-(provats a l'emulador [86Box](https://86box.net)). Cada programa té la
-seva carpeta amb el codi font (`.ASM`, NASM) i el seu manual (`.TXT`).
+(provats a l'emulador [86Box](https://86box.net)). Cada programa té la seva carpeta amb els fitxers necessaris: codi font,
+manual i executable. Els programes en assemblador fan servir NASM; també
+hi ha programes escrits en altres llenguatges, com Turbo Pascal.
 
 | Programa | Versió | Què fa |
 |---|---|---|
@@ -33,6 +34,7 @@ seva carpeta amb el codi font (`.ASM`, NASM) i el seu manual (`.TXT`).
 | [GEMPATCH](GEMPATCH/) | 0.1 | Canvia els temps de doble clic del GEM (GEM.EXE), per a l'avançament ràpid de 86Box |
 | [SOLITARI](SOLITARI/) | 0.1 | Joc del GEM 2.0: solitari Klondike, tot amb el ratolí (`SOLITARI.APP`) |
 | [VINTIU](VINTIU/) | 0.2 | Joc del GEM 2.0: el Vint-i-u Enhanced del VIC-20, amb cartes dibuixades, ratolí, so i accés als accessoris del GEM (`VINTIU.APP`) |
+| [VAIXELLS](VAIXELLS/) | 0.3 | Joc d'enfonsar la flota per a MS-DOS, escrit en Turbo Pascal 3.0; inclou el codi font (`VAIXELLS.PAS`), l'executable (`VAIXELLS.COM`) i les instruccions (`VAIXELLS.TXT`) |
 
 ## Escenaris de memòria: HIDOS, LOADHI i CONFIG.SYS
 
