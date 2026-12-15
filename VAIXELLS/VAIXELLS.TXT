@@ -1,0 +1,40 @@
+VAIXELLS 0.3 - Hundir la flota (Turbo Pascal 3.0)
+================================================
+
+ESTAT: versio 0.3 (optimitzada en mida). 
+
+COMPILAR (Turbo Pascal 3.0, TURBO.COM)
+  1. Arrenca TURBO, tecla W (Work file) i escriu VAIXELLS.PAS
+  2. Tecla O (Options): selecciona C (com file) i Q
+  3. Tecla C (Compile) i despres Q (Quit) per sortir i executar VAIXELLS.COM
+
+COM JUGAR
+  - Menu de configuracio: tecles 1 a 5 per canviar opcions, ENTER per continuar.
+  - Col.locacio: fletxes per moure el cursor i ENTER per marcar els dos extrems
+    de cada vaixell (en vaixells d'una casella, nomes un).
+  - Joc: fletxes i ENTER per disparar, S per abandonar.
+
+HISTORIAL
+0.3 - Optimitzacio de la mida: el codi font passa de 35 KB a 19 KB.
+    S'han eliminat les repeticions (vuit blocs de direccions, quatre de
+    diagonals, tres comprovacions de caselles lliures, dues rutines per marcar
+    els enfonsats), s'han estalviat les taules A, B, AO i BO, la llista de
+    longituds es una constant tipada i s'ha afegit {$X-,I-,C-} (el compilador
+    minimitza el codi dels arrays i treu comprovacions d'E/S i de Ctrl-C).
+    Canvis visibles: el resultat dels trets de l'ordinador en mode automatic
+    ara diu AIGUA!, TOCAT! o ENFONSAT! com els teus; el nivell dificil
+    puntua una mica diferent quan hi ha tres o mes tocats alineats.
+    Els vaixells acabats de col.locar es mostren a la graella de la dreta,
+    com a la versio original.
+0.2 - La graella ja es veu be amb la pagina de codis 850. El fitxer original
+    estava en UTF-8 (2 bytes per caracter), per aixo es veia trencada.
+    Opcio 5 del menu per passar a graella ASCII (+ - |).
+0.1 - Primera versio completa, canvis respecte a VAIX24.PAS: errors de
+    col.locacio corregits, estrategia de l'ordinador (facil, normal, dificil),
+    final de partida, marcadors i opcio de jugar una altra partida.
+
+TRUCS
+  - Si l'ordinador pregunta A/T/E i et poses una resposta incorrecta, t'avisa.
+  - Les diagonals es poden desactivar a la configuracio.
+  - Per reduir encara mes la mida: treu el nivell dificil (PesaPosicions) o
+    la graella ASCII; son les parts mes grans que queden.
