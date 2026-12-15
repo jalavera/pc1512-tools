@@ -33,6 +33,7 @@ seva carpeta amb el codi font (`.ASM`, NASM) i el seu manual (`.TXT`).
 | [GEMPATCH](GEMPATCH/) | 0.1 | Canvia els temps de doble clic del GEM (GEM.EXE), per a l'avançament ràpid de 86Box |
 | [SOLITARI](SOLITARI/) | 0.1 | Joc del GEM 2.0: solitari Klondike, tot amb el ratolí (`SOLITARI.APP`) |
 | [VINTIU](VINTIU/) | 0.2 | Joc del GEM 2.0: el Vint-i-u Enhanced del VIC-20, amb cartes dibuixades, ratolí, so i accés als accessoris del GEM (`VINTIU.APP`) |
+| [VAIXELLS](VAIXELLS/) | 0.3 | Joc de batalla naval per a MS-DOS 3.20, escrit en Turbo Pascal 3.0; imatge de disc amb el codi font, l'executable i el manual |
 
 ## Escenaris de memòria: HIDOS, LOADHI i CONFIG.SYS
 
