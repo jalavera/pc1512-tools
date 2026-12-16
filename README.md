@@ -35,7 +35,8 @@ hi ha programes escrits en altres llenguatges, com Turbo Pascal.
 | [SOLITARI](SOLITARI/) | 0.1 | Joc del GEM 2.0: solitari Klondike, tot amb el ratolí (`SOLITARI.APP`) |
 | [VINTIU](VINTIU/) | 0.2 | Joc del GEM 2.0: el Vint-i-u Enhanced del VIC-20, amb cartes dibuixades, ratolí, so i accés als accessoris del GEM (`VINTIU.APP`) |
 | [MINES](MINES/) | 0.23 | Joc del GEM 2.0: el Buscamines, amb barra de menús (Partida, Nivell, Ajuda), tres nivells, caselles en color, bombes, banderes i cara dibuixades, confirmació en tancar o perdre la partida i accés als accessoris del GEM (`MINES.APP`) |
-| [VAIXELLS](VAIXELLS/) | 0.3 | Joc d'enfonsar la flota per a MS-DOS, escrit en Turbo Pascal 3.0; inclou el codi font (`VAIXELLS.PAS`), l'executable (`VAIXELLS.COM`) i les instruccions (`VAIXELLS.TXT`) |
+| [VAIXELLS](VAIXELLS/) | 0.3 | Joc d'enfonsar la flota per a MS-DOS, escrit en Turbo Pascal 3.0; inclou el codi font (`VAIXELLS.PAS`), l'executable (`VAIXELLS.COM`, 21.294 bytes) i les instruccions (`VAIXELLS.TXT`) |
+| [VAIXELLS](VAIXELLS/) (assemblador) | 0.4 | El mateix joc reescrit en assemblador 8086, independent del Pascal: `VAIXASM.COM` de només 3.988 bytes, amb el font NASM (`VAIXASM.ASM`) i les instruccions (`VAIXASM.TXT`); al mateix directori que la versió en Turbo Pascal |
 
 ## Escenaris de memòria: HIDOS, LOADHI i CONFIG.SYS
 

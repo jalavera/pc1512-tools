@@ -1,0 +1,63 @@
+VAIXASM 0.4 - Hundir la flota (assemblador 8086)
+================================================
+
+CONTINGUT DEL DISQUET
+  VAIXASM.COM    el joc (3.988 bytes)
+  VAIXASM.ASM    codi font (NASM)
+  VAIXASM.TXT    aquest fitxer
+
+ESTAT
+  Aquesta versi¢ ‚s una reescriptura completa en assemblador: ja no depŠn de
+  VAIXELLS.PAS (la versi¢ en Turbo Pascal, del mateix directori) ni del
+  runtime de Turbo Pascal. Ha estat provada amb un
+  intŠrpret d'8086 (partides completes guanyades, perdudes i abandonades,
+  tots els nivells i opcions), per• encara no a 86Box ni en una m…quina real.
+
+INSTALúLACIà
+  Copia VAIXASM.COM a qualsevol disc o directori i executa'l: VAIXASM
+  Necessita un PC/XT amb pantalla de text en color 80x25 (CGA o superior),
+  DOS 2.0 o posterior i uns 4 KB de mem•ria. Funciona amb les p…gines de
+  codis 437 i 850.
+
+COM JUGAR
+  Primer surt el men£ de configuraci¢: tecles 1 a 5 per canviar les
+  opcions i ENTER per continuar.
+    1  Torn extra quan es toca un vaixell
+    2  Vaixells en diagonal (afecta la colúlocaci¢ teva i la de l'ordinador)
+    3  Nivell de l'ordinador: F·CIL, NORMAL o DIFÖCIL
+    4  Respostes als trets de l'ordinador: ho respons tu (A/T/E) o autom…tiques
+    5  Graella de l¡nies o graella ASCII (+ - |)
+  Colúlocaci¢: amb les fletxes i ENTER marques els dos extrems de cada vaixell
+  (els d'una casella nom‚s tenen un extrem). Si no hi cap o la posici¢ ‚s
+  ocupada, ho avisa i ho tornes a provar.
+  Joc: fletxes i ENTER per disparar, S per abandonar la partida.
+  Quan l'ordinador dispara i les respostes s¢n manuals, escriu A (aigua),
+  T (tocat) o E (enfonsat); si t'equivoques, t'ho diu i espera la correcta.
+
+ASSEMBLAR
+  nasm -f bin VAIXASM.ASM -o VAIXASM.COM
+  El fitxer fa servir "cpu 8086": no utilitza cap instrucci¢ posterior.
+  Les variables viuen a partir de CS:1800h i no ocupen lloc al fitxer .COM.
+
+DIFERÔNCIES AMB LA VERSIà EN TURBO PASCAL (VAIXELLS.COM, 21.294 bytes)
+  Mateix joc i mateixes opcions; aquesta ‚s una reescriptura independent, no
+  compilada a partir del .PAS. Ocupa 3.988 bytes en lloc de 21.294.
+
+HISTORIAL
+0.4 - Reescriptura en assemblador 8086, independent del font en Pascal.
+      Mida: 3.988 bytes (la versi¢ 0.3 compilada amb Turbo Pascal feia 21.294).
+      Escriu directament a la mem•ria de v¡deo i nom‚s repinta el que canvia.
+      Funcions: les mateixes que la 0.3 (opcions, tres nivells, respostes
+      manuals o autom…tiques, graella ASCII, repetir partida).
+0.3 - Font Pascal optimitzat (21.294 bytes compilat).
+0.2 - Graella compatible amb la p…gina de codis 850.
+0.1 - Primera versi¢ completa.
+
+TRUCS
+  - Per reduir encara m‚s la mida es pot treure el nivell dif¡cil (rutina
+    ppos, uns 280 bytes), les respostes manuals de l'ordinador o la graella
+    ASCII; s¢n les parts m‚s grans que no s¢n imprescindibles.
+  - El nivell dif¡cil calcula unes 170.000 instruccions per tret: en un PC/XT
+    pot tardar una fracci¢ de segon.
+  - Els textos del joc no porten accents perquŠ el font original tampoc en
+    portava; es poden afegir als strings del .ASM amb els codis de la 850.
