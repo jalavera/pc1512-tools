@@ -1,0 +1,102 @@
+BUSCAMINES per a GEM 2.0 (Amstrad PC1512)
+Versi¢ 0.23
+
+Instal˙laci¢
+  - Copia MINES.APP a la carpeta o al disquet des d'on el vulguis
+    executar. MINES.ASM Çs el codi font; no cal per jugar.
+  - Obre MINES.APP des de l'escriptori del GEM (doble clic), o
+    des de la l°nia de DOS escrivint MINES.
+  - Per tornar a compilar: python3 build.py MINES.ASM MINES.APP
+
+Joc
+  - Clic esquerre: descobreix una casella. La primera casella
+    que obris mai no tÇ mina.
+  - Clic dret: posa o treu una bandera (F) en una casella tapada.
+  - Els n£meros indiquen quantes mines hi ha a les caselles veãnes.
+  - Guanyes quan descobreixes totes les caselles que no tenen mina.
+  - Si obres una mina (*), has perdut i es mostren totes les mines.
+
+Men£
+  - Partida: Nova (N) i Sortir (Q).
+  - Nivell: Principiant (1), Intermedi (2) i Expert (3).
+  - Mines: mines que encara falta marcar (mines menys banderes).
+  - Temps: segons des del primer clic.
+  - La cara del centre tambÇ reinicia la partida.
+      (:)  jugant      (B)  guanyat      (X)  perdut
+
+Tecles
+  - N: partida nova.     1, 2, 3: principiant, intermedi, expert.
+  - Q o ESC: sortir (amb confirmaci¢).
+
+Nivells
+  - Principiant: 9 x 9 caselles i 10 mines.
+  - Intermedi:   16 x 16 caselles i 40 mines.
+  - Expert:      16 x 30 caselles i 99 mines.
+
+Consells
+  - Comenáa pel principiant per agafar el ritme.
+  - Marca amb bandera nomÇs les mines segures: una bandera
+    equivocada tambÇ compta a la xifra de Mines.
+
+Historial de versions
+  0.1  Primera versi¢: tres nivells, bandera amb el clic dret,
+       temporitzador, cara i tecles N, 1, 2, 3, Q i ESC.
+  0.2  Corregit: el programa sortia en arrencar si el bot¢ del
+       ratol° estava premut (doble clic del llanáador).
+  0.3  Si el programa no es pot iniciar, ara mostra un missatge
+       d'error (VDI o finestra) en lloc de sortir sense dir res.
+  0.4  Corregit: l'arrencada fallava al PC1512 (el VDI no s'obria)
+       perquä el programa ocupava massa memïria de dades. Reduãts
+       els buffers de GEM.
+  0.5  Corregit: en Expert el tauler sortia de la finestra i es
+       dibuixava sobre l'escriptori. La finestra tÇ ara una mida
+       fixa, prou gran per a l'Expert, i el dibuix es retalla a la
+       seva Örea.
+  0.6  Corregit: el ratol° deixava restes del fons de l'escriptori.
+       Ara GEM amaga i mostra el punter (graf_mouse) quan es repinta.
+       El tauler tÇ mÇs marge a l'esquerra i el temps cap dins de la
+       finestra.
+  0.7  Tancar la finestra (pajarita), Q o ESC demana confirmaci¢.
+       Els n£meros i les banderes es veuen en color.
+  0.8  Els t°tols Partida i Nivell van a la barra de men£ de GEM.
+       La finestra ocupa tota l'escriptori (amb la pajarita) i el
+       repintat es fa per rectangles, com el VINTIU i el SOLITARI.
+  0.9  El men£ tÇ el format del SOLITARI (coordenades en carÖcters),
+       perquä els t°tols i les opcions responguin al ratol°.
+  0.10 El ratol° avisa tambÇ els clics (evnt_multi) per als men£s.
+       El fons del tauler Çs verd tramat; el panell Çs blanc.
+  0.11 L'arbre del men£ tÇ l'estructura del SOLITARI (contenidor dels
+       desplegables), perquä GEM trobi cada men£ en clicar el t°tol.
+  0.12 El fons verd Çs sïlid (sense trama).
+       Les l°nies de l'arrencada ja no queden.
+  0.13 El men£ copia les mides exactes del SOLITARI: barra de 11 p°xels,
+       barra desplaáada 2 carÖcters i desplegables sota el seu t°tol.
+  0.14 El men£ tÇ el t°tol d'escriptori (Mines) com el SOLITARI: GEM hi
+       posa els accessoris. Partida i Nivell ja no es barregen.
+  0.15 T°tol d'escriptori mÇs ample i amb marge: GEM hi escrivia el nom
+       del programa i espatllava les files 'Quant a' i el separador.
+  0.16 El men£ tÇ la mateixa numeraci¢ d'objectes que el SOLITARI (quatre
+       t°tols: Mines, Partida, Nivell i Ajuda amb 'Quant a').
+  0.17 Les caselles tapades s¢n cian i les descobertes blanques: abans
+       no es veia que una casella s'haguÇs descobert.
+  0.18 En acabar la partida surt un av°s: 'Has guanyat' amb el temps, o
+       'Has trobat una mina'.
+  0.19 GrÖfics: cara groga (somrient, amb ulleres en guanyar, morta en
+       perdre), mines amb forma de bomba, banderes vermelles i la mina
+       que ha explotat sobre fons vermell.
+  0.20 La victïria es comprova mirant el tauler (totes les caselles sense
+       mina descobertes), a cada clic i a cada tic del rellotge.
+  0.21 Caselles mÇs baixes (9 p°xels) i panell mÇs compacte: el tauler
+       cap sencer a la pantalla (abans l'£ltima fila quedava tallada i
+       els n£meros semblaven impossibles).
+  0.22 L°nia negra de 2 p°xels entre el panell blanc i el fons verd; el
+       tauler comenáa 3 p°xels mÇs avall.
+  0.23 Tauler 3 p°xels mÇs avall. En canviar de nivell o comenáar una
+       partida nova amb una partida en marxa, demana confirmaci¢.
+
+Notes i limitacions
+  - Encara no hi ha el doble clic per descobrir els voltants
+    d'un n£mero (chord), ni la marca de interrogant de Windows.
+  - Aquesta versi¢ encara no s'ha provat al PC1512 real. Si el
+    ratol° no respon bÇ o el dibuix es veu malament, digues-ho i
+    es corregeix en la segÅent versi¢.

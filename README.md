@@ -34,6 +34,7 @@ hi ha programes escrits en altres llenguatges, com Turbo Pascal.
 | [GEMPATCH](GEMPATCH/) | 0.1 | Canvia els temps de doble clic del GEM (GEM.EXE), per a l'avançament ràpid de 86Box |
 | [SOLITARI](SOLITARI/) | 0.1 | Joc del GEM 2.0: solitari Klondike, tot amb el ratolí (`SOLITARI.APP`) |
 | [VINTIU](VINTIU/) | 0.2 | Joc del GEM 2.0: el Vint-i-u Enhanced del VIC-20, amb cartes dibuixades, ratolí, so i accés als accessoris del GEM (`VINTIU.APP`) |
+| [MINES](MINES/) | 0.23 | Joc del GEM 2.0: el Buscamines, amb barra de menús (Partida, Nivell, Ajuda), tres nivells, caselles en color, bombes, banderes i cara dibuixades, confirmació en tancar o perdre la partida i accés als accessoris del GEM (`MINES.APP`) |
 | [VAIXELLS](VAIXELLS/) | 0.3 | Joc d'enfonsar la flota per a MS-DOS, escrit en Turbo Pascal 3.0; inclou el codi font (`VAIXELLS.PAS`), l'executable (`VAIXELLS.COM`) i les instruccions (`VAIXELLS.TXT`) |
 
 ## Escenaris de memòria: HIDOS, LOADHI i CONFIG.SYS
@@ -228,6 +229,7 @@ cd HIDOS && sh BUILD.SH                  (HIDOS.COM)
 cd NOTE && sh BUILD.SH                   (NOTE.COM i FREENOTE.COM)
 cd SOLITARI && sh BUILD.SH               (SOLITARI.APP; cal python3)
 cd VINTIU && sh BUILD.SH                 (VINTIU.APP; cal python3)
+cd MINES && sh BUILD.SH                  (MINES.APP; cal python3)
 nasm -f bin XPATH/XPATH.ASM -o XPATH.COM          (i igual WAIT, SEARCH,
                                                     DIRCLEAN, DELTREE, ATTRIB, ROWS25,
                                                     AMSMOUSE, GEMPATCH, KEYBX)
