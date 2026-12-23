@@ -1,0 +1,80 @@
+FLOTA - Enfonsar la flota per al GEM 2.0 (Amstrad PC1512)
+Versi¢ 0.8
+==========================================================
+
+QuŠ ‚s
+  El joc de l'®enfonsar la flota¯ amb ratol¡, men£s i so, per a
+  l'escriptori GEM 2.0. Les regles s¢n les del VAIXELLS (Turbo
+  Pascal): graella de 8 columnes (A-H) per 10 files i nou vaixells
+  de 5, 4, 3, 3, 2, 2, 1, 1 i 1 caselles.
+
+Instalúlaci¢
+  Copia FLOTA.APP a la carpeta de les aplicacions del GEM (per
+  exemple C:\GEMAPPS) i obre'l des de l'escriptori o amb
+  GEM FLOTA. Per compilar: python3 build.py FLOTA.ASM FLOTA.APP
+  (cal nasm; build.py i exe.inc s¢n a la carpeta del joc).
+
+Com es juga
+  1. Posar els vaixells: fes clic a un extrem de cada vaixell i
+     despr‚s a l'altre extrem. Els vaixells d'una casella nom‚s
+     necessiten un clic. Es comen‡a pel de 5 caselles. Si t'has
+     equivocat de longitud o hi ha un altre vaixell a sobre, ho diu
+     i ho tornes a provar. Un clic a la mateixa casella anulúla
+     l'extrem triat. Tamb‚ es poden posar a l'atzar amb
+     Partida > Vaixells a l'atzar (tecla A).
+  2. Quan estan tots posats, el joc pregunta si estan ben situats.
+  3. Dispara fent clic a una casella de la graella de la dreta
+     (la flota enemiga). Despr‚s dispara l'ordinador a la teva.
+     Guanya qui enfonsa primer els nou vaixells de l'altre.
+
+Colors i marques
+  Blau = mar; cada vaixell t‚ un color propi (els tres d'1 casella
+  fan servir els colors 9, 11 i 15 de la paleta). Punt blanc = aigua;
+  X sobre vermell = tocat; X vermella o blanca sobre el color del
+  vaixell = enfonsat. L'enemic nom‚s es veu quan l'has enfonsat o la
+  partida ha acabat.
+
+Men£s
+  Partida:  Nova partida (N), Vaixells a l'atzar (A), Sortir (Q).
+  Opcions:  Torn extra si es toca, vaixells en diagonal, nivell de
+            l'ordinador (f…cil, normal, dif¡cil), respostes
+            autom…tiques i so. Canviar les diagonals comen‡a una
+            partida nova (demana confirmaci¢ si n'hi ha una en marxa).
+  Ajuda:    Com es juga i Quant a.
+  La pajarita (tancar la finestra) i la tecla ESC demanen confirmaci¢
+  per sortir.
+
+Respostes manuals
+  Si desactives ®Respostes autom…tiques¯, l'ordinador pregunta quŠ ha
+  passat a cada tret seu. La pregunta surt a la l¡nia d'estat, amb tres
+  botons negres (Aigua, Tocat, Enfonsat) i la casella demanada queda
+  marcada al teu taulell, aix¡ que no es tapa res. Tamb‚ pots
+  respondre amb les tecles A, T o E. Si t'equivoques, t'avisa.
+  La casella demanada t‚ el marc parpellejant (negre/vermell).
+
+Historial
+  0.8 Els textos de t¡tol i d'estat passen de groc a blau fosc (color
+      12 de la paleta; es canvia amb TXTC al codi font).
+  0.7 Els t¡tols dels taulells i la l¡nia d'estat tenen un color propi (blau fosc des de la 0.8).
+  0.6 Es pot sortir mentre l'ordinador pregunta (men£ Sortir, Q o
+      ESC). Opcions per defecte: torn extra s¡, respostes autom…tiques
+      no. ®Vaixells a l'atzar¯ es posa en gris quan la partida ja ha
+      comen‡at. Corregit l'accent de ®No ‚s aix¡¯. La casella
+      demanada es marca amb el seu marc negre de 1 pixel parpellejant
+      lentament en vermell.
+  0.5 Els tres vaixells d'1 passen als colors 9, 11 i 15 de la paleta
+      (en lloc del quadret interior). Cal comprovar que es veuen.
+  0.4 Botons de resposta justificats a la dreta de la l¡nia d'estat
+      (ja no tallen el text). Els tres vaixells d'1 es distingeixen
+      amb un quadret interior de color.
+  0.3 Respostes manuals sense finestra: botons a la l¡nia d'estat i
+      casella marcada al taulell (abans l'av¡s tapava la casella).
+  0.2 Corregit: el bot¢ ®Comen‡ar¯ de l'av¡s de colúlocaci¢ no feia
+      res (actuava com ®Tornar a posar¯). Cada vaixell es pinta d'un
+      color diferent.
+  0.1 Primera versi¢: men£s, ratol¡, so pel altaveu del PC, tres
+      nivells d'ordinador, torn extra i diagonals opcionals.
+
+Notes
+  - Aquesta versi¢ nom‚s s'ha provat a l'emulador 86Box.
+  - L'estructura (finestra, pajarita, men£s) segueix la del MINES.
