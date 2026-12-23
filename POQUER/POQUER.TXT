@@ -1,0 +1,106 @@
+POQUER - Pïquer contra l'ordinador per al GEM 2.0 (Amstrad PC1512)  versi¢ 0.4
+==========================================================================
+
+Pïquer de 5 cartes amb canvi, per al GEM Desktop 2.0 de l'Amstrad PC1512,
+escrit en assemblador 8086. Es juga amb el ratol° (o amb el teclat) contra
+l'ordinador. TÇ barra de men£s, cartes dibuixades, remenat i repartiment amb
+so per l'altaveu del PC, banca de fitxes, pot i puntuaci¢.
+
+Els pals i les figures (sota, jota, reina i rei) s¢n els del SOLITARI i del
+Vint-i-u Enhanced; l'esquelet de finestra i men£s Çs el del FLOTA i el MINES.
+
+Instal˙laci¢
+------------
+Copia POQUER.APP a C:\GEMAPPS. Per obrir-lo:
+  - des del GEM: doble clic a POQUER.APP;
+  - des de DOS:  GEM POQUER   (en sortir es torna a DOS).
+
+COM ES JUGA
+-----------
+Cada jugador comenáa amb 200 fitxes. A cada mÖ:
+  1. Es paga l'aposta base (5, 10 o 20 fitxes, a Opcions) i es reparteixen
+     5 cartes a cadasc£. Les de l'ordinador surten tapades.
+  2. Primera ronda d'apostes.
+  3. Canvi de cartes: clica les cartes que vols RETENIR (surt ÆRETêØ a sota)
+     i prem Canviar. Les que no retens es canvien per altres de noves.
+     L'ordinador tambÇ en canvia les que no li serveixen.
+  4. Segona ronda d'apostes.
+  5. Recompte: guanya el pot qui tÇ la millor mÖ (si empaten, es reparteix).
+     Si alg£ es retira durant les apostes, l'altre guanya el pot sense
+     ensenyar les cartes.
+La partida s'acaba quan alg£ no tÇ prou fitxes per pagar l'aposta base.
+
+Apostes (a cada ronda):
+  Passar    no hi ha cap aposta a igualar.
+  Apostar   posa una aposta (l'import de l'aposta base).
+  Igualar   posa les fitxes que falten per igualar l'aposta de l'altre.
+  Apujar    iguala i hi afegeix una aposta mÇs (fins a 3 apujades per ronda).
+  Retirar   abandones la mÖ i l'altre guanya el pot.
+NomÇs es pot apostar o apujar si els dos tenen fitxes per igualar-ho.
+
+Mans, de mÇs a menys valor:
+  Escala de color, Pïquer (4 iguals), Full, Color, Escala, Trio,
+  Doble parella, Parella i Carta alta. L'as val com a carta mÇs alta, o
+  com a mÇs baixa a l'escala A-2-3-4-5. Si les mans s¢n de la mateixa
+  categoria, decideixen les cartes mÇs altes.
+
+TECLES
+------
+  R o Retorn   repartir (entre mans)      N  nova partida
+  Q o ESC      sortir
+  Apostes:     1, 2, 3 trien el primer, el segon o el tercer bot¢
+               (o Retorn per al primer)
+  Canvi:       1 a 5 retenen o deixen anar la carta corresponent;
+               C o Retorn canvia les cartes no retingudes.
+
+PANTALLA
+--------
+  A dalt: les fitxes de l'ordinador i la seva aposta; sota, el pot al
+  centre, l'aposta base a l'esquerra i a la dreta la puntuaci¢: ÆMans
+  3-2Ø s¢n les mans guanyades i perdudes, i el räcord de fitxes.
+  A baix: els teus punts, els missatges, el nom de la teva mÖ i els botons.
+
+Men£s
+-----
+  Pïquer:   Quant a Pïquer i els accessoris del GEM.
+  Partida:  Nova partida, Repartir mÖ, Sortir.
+  Opcions:  Aposta de 5, 10 o 20 fitxes; ordinador fÖcil, normal o dif°cil;
+            So; Veure cartes de l'ordinador (per fer proves).
+  Ajuda:    Com es juga i Quant a.
+
+El nivell de l'ordinador canvia quant s'arrisca: el fÖcil no fa faroles i
+iguala massa; el dif°cil de vegades aposta sense res i es retira mÇs.
+
+REQUISITS
+---------
+GEM Desktop 2.0 i una pantalla de 640x200 (la de 16 colors del PC1512 Çs la
+recomanada). Els efectes de so surten pel xiulet del PC; es poden treure.
+
+COMPILAR
+--------
+Cal nasm i python3:  python3 build.py POQUER.ASM POQUER.APP
+exe.inc i POQUER.INC (pals i figures de les cartes) han de ser a la mateixa
+carpeta.
+
+HISTORIAL
+---------
+0.4   Al men£ Opcions hi ha una l°nia de separaci¢ entre l'aposta i el nivell
+      de l'ordinador.
+0.3   Corregit el missatge de l'estat (p. ex. "L'ordinador iguala 10 Clica les
+      cartes..."), que sortia a mig finestra amb lletres estranyes: era massa
+      llarg per al buffer de text i trepitjava les coordenades. Els botons
+      Canviar / Em quedo ja es dibuixen bÇ. Ja no es bloqueja el ratol° en
+      l'av°s de sortir.
+0.2   Els textos blancs passen a negre i els grocs a blau fosc (color 12).
+      El cursor del ratol° es mantÇ visible en clicar (el amagar/mostrar
+      del cursor ara Çs imbricable).
+0.1   Primera versi¢: men£s, cartes del SOLITARI i del Vint-i-u, remenat i
+      repartiment amb so, dues rondes d'apostes, canvi de cartes, banca,
+      pot, puntuaci¢ i räcord, tres nivells d'ordinador.
+
+NOTES
+-----
+  - Aquesta versi¢ nomÇs s'ha provat amb un emulador de la lïgica (mans,
+    apostes i partides senceres); falta veure-la al 86Box.
+  - Les cartes de figura es dibuixen amb molts rectangles i triguen una
+    mica mÇs que les altres.
