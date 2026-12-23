@@ -36,7 +36,7 @@ hi ha programes escrits en altres llenguatges, com Turbo Pascal.
 | [VINTIU](VINTIU/) | 0.2 | Joc del GEM 2.0: el Vint-i-u Enhanced del VIC-20, amb cartes dibuixades, ratolí, so i accés als accessoris del GEM (`VINTIU.APP`) |
 | [MINES](MINES/) | 0.23 | Joc del GEM 2.0: el Buscamines, amb barra de menús (Partida, Nivell, Ajuda), tres nivells, caselles en color, bombes, banderes i cara dibuixades, confirmació en tancar o perdre la partida i accés als accessoris del GEM (`MINES.APP`) |
 | [FLOTA](FLOTA/) | 0.8 | Joc del GEM 2.0: Enfonsar la flota (regles del VAIXELLS), amb barra de menús, ratolí, so pel altaveu, tres nivells d'ordinador, torn extra i diagonals opcionals, vaixells en colors i respostes automàtiques o manuals (`FLOTA.APP`) |
-| [POQUER](POQUER/) | 0.4 | Joc del GEM 2.0: pòquer de 5 cartes amb canvi contra l'ordinador, amb barra de menús, ratolí, cartes del SOLITARI, so pel altaveu, banca de fitxes, pot, puntuació i tres nivells (`POQUER.APP`) |
+| [POQUER](POQUER/) | 1.0 | Joc del GEM 2.0: pòquer de 5 cartes amb canvi contra l'ordinador, amb barra de menús, ratolí, cartes del SOLITARI, so pel altaveu, banca de fitxes, pot, puntuació i tres nivells (`POQUER.APP`) |
 | [VAIXELLS](VAIXELLS/) | 0.3 | Joc d'enfonsar la flota per a MS-DOS, escrit en Turbo Pascal 3.0; inclou el codi font (`VAIXELLS.PAS`), l'executable (`VAIXELLS.COM`, 21.294 bytes) i les instruccions (`VAIXELLS.TXT`) |
 | [VAIXELLS](VAIXELLS/) (assemblador) | 0.4 | El mateix joc reescrit en assemblador 8086, independent del Pascal: `VAIXASM.COM` de només 3.988 bytes, amb el font NASM (`VAIXASM.ASM`) i les instruccions (`VAIXASM.TXT`); al mateix directori que la versió en Turbo Pascal |
 

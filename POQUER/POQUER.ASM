@@ -1,6 +1,6 @@
 ; =====================================================================
 ;  POQUER  -  p•quer de 5 cartes amb canvi contra l'ordinador, per a GEM
-;  Versio 0.4  (Amstrad PC1512, GEM Desktop 2.0)
+;  Versio 1.0  (Amstrad PC1512, GEM Desktop 2.0)
 ;
 ;  Compilar:  python3 build.py POQUER.ASM POQUER.APP   (requereix nasm)
 ;
@@ -527,11 +527,11 @@ new_hand:
         dec cx
         mov dx, YHOLD+10
         call bg_rect
+        call shuf_anim
         call show_hand
         call set_btns
         call draw_btns
         call draw_info
-        call snd_shuf
         xor di, di                      ; DI no es fa servir: comptador a memoria
         mov word [li], 0
 .d:     mov bx, [li]
@@ -1271,6 +1271,88 @@ eval5:
         ret
 
 
+; ---- animacio de remenat: dos munts que s'entrellacen ----
+shuf_anim:
+        mov ax, [ww]
+        shr ax, 1
+        sub ax, 40
+        mov [sfc], ax
+        mov word [sf], 0
+.f:     mov ax, [sfc]                   ; esborra la franja
+        sub ax, 50
+        mov bx, 30
+        mov cx, [sfc]
+        add cx, 135
+        mov dx, 100
+        call bg_rect
+        mov bx, [sf]
+        mov al, [sft+bx]
+        xor ah, ah
+        mov [sfd], ax
+        mov word [sfi], 0
+.p:     mov ax, [sfi]                   ; munt esquerre
+        shl ax, 1
+        mov cx, ax
+        mov ax, [sfc]
+        sub ax, [sfd]
+        add ax, cx
+        mov [cardx], ax
+        mov ax, [sf]
+        and ax, 1
+        shl ax, 1
+        shl ax, 1
+        add ax, 36
+        add ax, cx
+        mov [cardy], ax
+        mov al, 0FFh
+        call draw_card
+        call shuf_snd
+        mov ax, [sfi]                   ; munt dret
+        shl ax, 1
+        mov cx, ax
+        mov ax, [sfc]
+        add ax, [sfd]
+        add ax, cx
+        mov [cardx], ax
+        mov ax, [sf]
+        inc ax
+        and ax, 1
+        shl ax, 1
+        shl ax, 1
+        add ax, 36
+        add ax, cx
+        mov [cardy], ax
+        mov al, 0FFh
+        call draw_card
+        inc word [sfi]
+        cmp word [sfi], 2
+        jb .p
+        inc word [sf]
+        cmp word [sf], 8
+        jb .f
+        mov ax, [sfc]                   ; deixa la franja neta
+        sub ax, 50
+        mov bx, 30
+        mov cx, [sfc]
+        add cx, 135
+        mov dx, 100
+        jmp bg_rect
+
+sft:    db 0,24,44,32,12,40,20,0
+
+shuf_snd:                               ; tonet curt de "paperet" per carta
+        mov ax, [sf]
+        mov bx, ax
+        mov cl, 6
+        shl ax, cl
+        and bx, 1
+        mov cl, 8
+        shl bx, cl
+        add ax, bx
+        add ax, 1000
+        mov cx, 1
+        jmp nota
+
 ; =====================================================================
 ;  DIBUIX
 ; =====================================================================
@@ -1971,13 +2053,13 @@ draw_fig:                               ; AX,BX = origen absolut, SI = figura
 ;  SO (efectes del poquer)
 ; =====================================================================
 snd_clac:
-        mov bl, 70
-        mov cx, 70
-        jmp soroll
+        mov ax, 1500
+        mov cx, 1
+        jmp nota
 snd_tap:
-        mov bl, 30
-        mov cx, 40
-        jmp soroll
+        mov ax, 2200
+        mov cx, 1
+        jmp nota
 snd_chip:
         mov ax, 700
         mov cx, 1
@@ -2776,6 +2858,10 @@ addr_in:  resw 4
 addr_out: resw 2
 contrl:   resw 12
 intin:    resw 128
+sf: resw 1
+sfc: resw 1
+sfd: resw 1
+sfi: resw 1
 ptsin:    resw 8
 intout:   resw 64
 ptsout:   resw 16

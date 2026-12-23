@@ -1,4 +1,4 @@
-POQUER - P•quer contra l'ordinador per al GEM 2.0 (Amstrad PC1512)  versi¢ 0.4
+POQUER - P•quer contra l'ordinador per al GEM 2.0 (Amstrad PC1512)  versi¢ 1.0
 ==========================================================================
 
 P•quer de 5 cartes amb canvi, per al GEM Desktop 2.0 de l'Amstrad PC1512,
@@ -84,6 +84,16 @@ carpeta.
 
 HISTORIAL
 ---------
+1.0   Els sons de les cartes (remenat, repartiment, tocar) ara s¢n tons curts
+      del temporitzador del PC en lloc de soroll, que a 86Box no se sentia.
+0.9   Les r…fegues de so del remenat i del repartiment s¢n m‚s llargues
+      (les molt curtes no se sentien a 86Box).
+0.8   L'animaci¢ del remenat ‚s m‚s curta (8 quadres en lloc de 14).
+0.7   El so del remenat sona amb cada carta que es mou (xerroteig continu)
+      en lloc d'una r…fega per quadre.
+0.6   El so del remenat i del repartiment ‚s m‚s llarg i es sent millor.
+0.5   En repartir es veu com es remenen les cartes: dos munts que s'entrellacen
+      amb el so del remenat, abans de repartir.
 0.4   Al men£ Opcions hi ha una l¡nia de separaci¢ entre l'aposta i el nivell
       de l'ordinador.
 0.3   Corregit el missatge de l'estat (p. ex. "L'ordinador iguala 10 Clica les
