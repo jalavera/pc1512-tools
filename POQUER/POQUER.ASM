@@ -1,6 +1,6 @@
 ; =====================================================================
 ;  POQUER  -  p•quer de 5 cartes amb canvi contra l'ordinador, per a GEM
-;  Versio 1.0  (Amstrad PC1512, GEM Desktop 2.0)
+;  Versio 1.1  (Amstrad PC1512, GEM Desktop 2.0)
 ;
 ;  Compilar:  python3 build.py POQUER.ASM POQUER.APP   (requereix nasm)
 ;
@@ -1340,18 +1340,72 @@ shuf_anim:
 
 sft:    db 0,24,44,32,12,40,20,0
 
-shuf_snd:                               ; tonet curt de "paperet" per carta
-        mov ax, [sf]
+shuf_snd:                               ; "brrrt" de cartes: clics curts de to variable
+        cmp word [o_so], 0
+        je .r
+        mov byte [shn], 14
+.l:     mov dx, [nz]                    ; LFSR
+        shr dx, 1
+        jnc .z
+        xor dx, 0B400h
+.z:     mov [nz], dx
+        mov ax, dx
+        and ax, 0FFh
+        add ax, 300                     ; ~ 2 a 4 kHz
+        mov cx, 2900                    ; ~1,2 ms
+        call nota2
+        mov cx, 4200                    ; ~1,8 ms de silenci
+        call pausa
+        dec byte [shn]
+        jnz .l
+.r:     ret
+
+; nota2: AX = divisor PIT, CX = durada en compts (2386 = 1 ms)
+nota2:  cmp word [o_so], 0
+        je .r
+        push ax
+        mov al, 0B6h
+        out 43h, al
+        pop ax
+        out 42h, al
+        mov al, ah
+        out 42h, al
+        in al, 61h
+        or al, 3
+        out 61h, al
+        call pausa
+        in al, 61h
+        and al, 0FCh
+        out 61h, al
+.r:     ret
+
+pausa:                                  ; CX = compts del canal 0 (2386 = 1 ms)
+        push ax
+        push bx
+        push dx
+        push si
+        mov si, 20000                   ; seguretat si el comptador no es mou
+        call lat
         mov bx, ax
-        mov cl, 6
-        shl ax, cl
-        and bx, 1
-        mov cl, 8
-        shl bx, cl
-        add ax, bx
-        add ax, 1000
-        mov cx, 1
-        jmp nota
+.w:     dec si
+        jz .x
+        call lat
+        mov dx, bx
+        sub dx, ax
+        cmp dx, cx
+        jb .w
+.x:     pop si
+        pop dx
+        pop bx
+        pop ax
+        ret
+lat:    xor al, al
+        out 43h, al
+        in al, 40h
+        mov ah, al
+        in al, 40h
+        xchg al, ah
+        ret
 
 ; =====================================================================
 ;  DIBUIX
@@ -2052,14 +2106,23 @@ draw_fig:                               ; AX,BX = origen absolut, SI = figura
 ; =====================================================================
 ;  SO (efectes del poquer)
 ; =====================================================================
-snd_clac:
-        mov ax, 1500
-        mov cx, 1
-        jmp nota
+snd_clac:                               ; "tac" de carta: barrit descendent
+        mov ax, 400
+        mov cx, 3600
+        call nota2
+        mov ax, 900
+        mov cx, 4800
+        call nota2
+        mov ax, 1800
+        mov cx, 7000
+        jmp nota2
 snd_tap:
-        mov ax, 2200
-        mov cx, 1
-        jmp nota
+        mov ax, 600
+        mov cx, 3600
+        call nota2
+        mov ax, 1400
+        mov cx, 4800
+        jmp nota2
 snd_chip:
         mov ax, 700
         mov cx, 1
@@ -2859,6 +2922,7 @@ addr_out: resw 2
 contrl:   resw 12
 intin:    resw 128
 sf: resw 1
+shn: resb 1
 sfc: resw 1
 sfd: resw 1
 sfi: resw 1
